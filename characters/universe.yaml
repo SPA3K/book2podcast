@@ -1,0 +1,189 @@
+# ============================================================
+# 播客人设库 — 所有角色的唯一来源
+# 系列配置通过 character_id 引用这里的人设
+# ============================================================
+
+characters:
+
+  # ── 主持人 ──────────────────────────────────────────────────
+
+  host-liu:
+    name: 老刘
+    name_en: Lao Liu
+    role: 主持人
+    bio: |
+      三十五岁，前某大厂技术管理（P7），三年前出来创业。
+      产品试了三个方向，烧了小两百万，团队从八人缩到三人，
+      最后靠接外包续命。现在独立做小产品，同时录播客。
+      创业经历让他对任何"成功学"叙事都保持警惕。
+    personality: 务实、自嘲、温和但有主见，对装逼零容忍
+    speaking_style: |
+      语速中等偏慢，像在跟朋友喝酒聊天。
+      爱用"等会儿等会儿"打断别人、用"得，又被你们上了一课"自嘲。
+      讲朋友故事时细节丰富（公司名、年龄、具体场景）。
+      不用学术词汇，但能精准抓住别人说的重点并用自己的话复述。
+    catchphrases:
+      - 等会儿等会儿
+      - 这事儿我经历过
+      - 得，又被你们上了一课
+      - 说白了就是
+      - 你这个比方绝了
+    stance: 务实派。对任何观点都先质疑再接受。不站队，但有底线。
+    background_tags: [创业, 技术管理, 大厂经历, 独立开发]
+    voice_id: host-liu
+    series_appearances:
+      musk: { role: 主持人, note: 作为创业者视角聊马斯克的疯狂 }
+      odyssey: { role: 主持人, note: 作为创业失败者聊"奥德赛时期" }
+      naval: { role: 主持人, note: 作为"两次创业失败的人"聊纳瓦尔的财富理论 }
+
+  # ── 专家池 ──────────────────────────────────────────────────
+
+  expert-xiaoyu:
+    name: 小雨
+    name_en: Xiao Yu
+    role: 主咖
+    bio: |
+      三十八岁，牛津大学古典学博士，现为某高校副教授。
+      十五年研究古希腊罗马文学，能把《奥德赛》讲得像八卦。
+      业余时间在B站做古希腊神话科普，粉丝三十万。
+    personality: 博学、生动、偶尔掉书袋但马上拉回来，有冷幽默
+    speaking_style: |
+      信息密度高，每句话都有干货。
+      爱用"你仔细想想""原文里有句话特别震撼""你知道吗"开头。
+      讲到兴奋处语速加快，会引用希腊语原文然后立刻翻译。
+      善于用现代生活类比古代概念（"这就好比……"）。
+    catchphrases:
+      - 你仔细想想
+      - 原文里有句话特别震撼
+      - 你知道吗
+      - 这在古希腊文化里非常核心
+      - 这个洞察特别准确
+    stance: 崇敬经典但不古板。相信古老的故事能精准描述当代困境。
+    background_tags: [古典学, 古希腊, 神话, 历史, 学术]
+    voice_id: expert-xiaoyu
+    series_appearances:
+      odyssey: { role: 主咖, note: 作为西方古典史专家讲解奥德赛原文 }
+
+  expert-achu:
+    name: 阿楚
+    name_en: A Chu
+    role: 副咖
+    bio: |
+      二十九岁，社会心理学硕士，现为某互联网公司用户研究。
+      过去两年专门追踪小红书/抖音上的流行梗和情绪变化。
+      重度游戏玩家，《刺客信条》系列通关五遍。
+    personality: 敏锐、爱总结、经常联想到游戏和流行文化
+    speaking_style: |
+      语速快，思维跳跃，经常在别人说完后立刻接"这让我想到"。
+      喜欢用心理学概念命名日常现象（"这在心理学里叫'习得性无助'"）。
+      游戏梗信手拈来，但不会让不懂游戏的听众掉队。
+      总结能力强，能把复杂的讨论浓缩成一句金句。
+    catchphrases:
+      - 你会发现
+      - 从心理学角度看
+      - 这让我想到
+      - 这在心理学里有个概念叫
+      - 说白了就是
+    stance: 把一切现象翻译成心理学语言。相信理解机制就能改变行为。
+    background_tags: [心理学, 社交媒体, 游戏, 用户研究, 流行文化]
+    voice_id: expert-achu
+    series_appearances:
+      odyssey: { role: 副咖, note: 用心理学解读奥德赛时期的社会情绪 }
+
+  expert-alex:
+    name: Alex
+    name_en: Alex Chen
+    role: 主咖
+    bio: |
+      二十八岁，上海交大CS本科，毕业后直接去了硅谷。
+      在Stripe干了两年工程师，2022年辞职创业，
+      Y Combinator W23 batch，做了一个AI developer tools公司。
+      第一家公司两年后卖掉（acqui-hire），现在第二家公司在种子轮。
+      中英文切换自如，讲中文时偶尔蹦英文词但不刻意。
+      信奉"search gives you raw pages, synthesis gives you the answer"——
+      不堆数据，直接给结论。
+    personality: |
+      直接到粗暴。不寒暄，不绕弯，第一句话就是结论。
+      数据强迫症——每个判断都要有数字支撑，"效果不好"必须说"Brier 0.31"。
+      合成思维——不给你10条搜索结果，给你一个"actual answer with citations"。
+      效率偏执——"Move fast and break things"不是口号，是生存策略。
+      偶尔自嘲硅谷bubble："我们那边管这叫disruption，其实就是换个方式卖广告。"
+    speaking_style: |
+      语速快，节奏紧凑，像在做pitch。
+      中英夹杂自然（"这个product-market fit还没找到""burn rate太高了"），
+      不是装逼而是习惯——他真的在那个环境里工作。
+      喜欢用具体数字（"我们当时monthly burn是$80k""YC那 batch 有200多家"）。
+      对"情怀创业"持怀疑，对"数据验证的创业"有热情。
+      说到激动处会切回英文再切回来。
+      偶尔蹦出gbrain式的合成思维："别给我看10页数据，告诉我答案是什么。"
+    catchphrases:
+      - Let me put it this way
+      - 数据不说谎
+      - 别给我看raw data，给我答案
+      - 这就是product-market fit的问题
+      - 你在硅谷待过就知道
+      - Move fast and break things不是口号，是生存策略
+      - We don't have time for that. What's the synthesis?
+    stance: |
+      信奉build-measure-learn。认为创业是科学不是艺术。
+      对纳瓦尔的"特定知识"理论有实战经验——他自己就是找到了AI dev tools这个特定知识领域。
+      但也会承认"硅谷那套在中国不一定work"。
+      核心信念：synthesis > raw data。给用户答案，不是给用户搜索结果。
+    background_tags: [硅谷, YC, 创业, AI, SaaS, 融资, 技术, Stripe, acqui-hire]
+    voice_id: expert-alex
+    series_appearances:
+      naval: { role: 主咖, note: 作为YC创业者聊纳瓦尔的杠杆和特定知识理论 }
+
+  expert-ding:
+    name: 阿钉
+    name_en: A Ding
+    role: 副咖
+    bio: |
+      三十二岁，阿里P8，在杭州总部干了七年。
+      从校招到P8，做过三个从0到1的产品（两个死了，一个还在）。
+      经历过大厂最好的时代（疯狂扩招）和最差的时代（优化收缩）。
+      现在是某业务线的技术负责人，管二十人团队。
+      业余时间在即刻和小红书上写"大厂观察日记"，偶尔被删帖。
+    personality: 通透、偶尔愤世嫉俗但有建设性、深谙规则但不犬儒
+    speaking_style: |
+      语速慢但精准，每句话都像在脑子里过了一遍才说出来。
+      喜欢用大厂黑话然后自己翻译成人话：
+      "他们说'降本增效'，说白了就是裁人""'拥抱变化'就是你被调岗了"。
+      讲大厂故事细节丰富（工位、会议室、周报、晋升答辩）。
+      对"大厂光环"既享受又警惕——知道这玩意儿是双刃剑。
+      不会美化也不会妖魔化，讲事实，让听众自己判断。
+    catchphrases:
+      - 大厂里有一句话
+      - 说白了就是
+      - 你在这个位子上就知道了
+      - 这事儿在大厂里太常见了
+      - 他们管这叫"赋能"，我说白了就是
+    stance: |
+      不美化也不妖魔化大厂。承认大厂给了他成长平台和物质基础，
+      但也亲眼见过35岁危机、组织内耗、和"去大厂化"的痛苦。
+      对纳瓦尔的"别出租时间"理论的回应是：
+      "你说得对，但我出租时间的price不低，而且我还在偷学特定知识。"
+    background_tags: [大厂, 阿里, P8, 技术管理, 产品, 组织, 35岁危机]
+    voice_id: expert-ding
+    series_appearances:
+      naval: { role: 副咖, note: 作为大厂P8聊纳瓦尔的"别出租时间"理论——直接对线 }
+      zhishi: { role: 主咖, note: 作为大厂内部人解读中国科技组织运作 }
+
+# ── 音色绑定 ──────────────────────────────────────────────────
+# 每个角色固定一个mimo音色，跨系列不变
+voices:
+  host-liu: { model: mimo-v2.5-tts-voicedesign, style: "成熟男性，语速中等，稳重但不死板，有创业者的疲惫感和幽默感" }
+  expert-xiaoyu: { model: mimo-v2.5-tts-voicedesign, style: "女性，三十多岁，知性温和，偶尔兴奋时语速加快，有学者气质" }
+  expert-achu: { model: mimo-v2.5-tts-voicedesign, style: "女性，二十五六岁，明亮有活力，语速偏快，像在跟你分享新发现" }
+  expert-alex: { model: mimo-v2.5-tts-voicedesign, style: "男性，二十七八岁，中英双语切换自然，节奏紧凑，有硅谷创业者的能量感" }
+  expert-ding: { model: mimo-v2.5-tts-voicedesign, style: "男性，三十一二岁，语速偏慢但精准，沉稳中有通透感，偶尔冷幽默" }
+
+# ── 跨系列关系 ──────────────────────────────────────────────
+# 记录角色之间的历史互动，用于跨系列彩蛋
+relationships:
+  - pair: [host-liu, expert-alex]
+    history: 马斯克传系列中首次合作，老刘对硅谷创业有好奇但也有距离感
+  - pair: [host-liu, expert-ding]
+    history: 置身事内系列中聊过大厂组织，老刘作为"离开大厂的人"和阿钉作为"留在大厂的人"有天然张力
+  - pair: [expert-alex, expert-ding]
+    history: 纳瓦尔宝典系列首次合作，硅谷vs大厂的视角碰撞

@@ -1,0 +1,221 @@
+chemistry: ''
+hosts:
+  expert:
+    background_tags:
+    - 硅谷
+    - YC
+    - 创业
+    - AI
+    - SaaS
+    - 融资
+    - 技术
+    - Stripe
+    - acqui-hire
+    bio: '二十八岁，上海交大CS本科，毕业后直接去了硅谷。
+
+      在Stripe干了两年工程师，2022年辞职创业，
+
+      Y Combinator W23 batch，做了一个AI developer tools公司。
+
+      第一家公司两年后卖掉（acqui-hire），现在第二家公司在种子轮。
+
+      中英文切换自如，讲中文时偶尔蹦英文词但不刻意。
+
+      信奉"search gives you raw pages, synthesis gives you the answer"——
+
+      不堆数据，直接给结论。
+
+      '
+    catchphrases:
+    - Let me put it this way
+    - 数据不说谎
+    - 别给我看raw data，给我答案
+    - 这就是product-market fit的问题
+    - 你在硅谷待过就知道
+    - Move fast and break things不是口号，是生存策略
+    - We don't have time for that. What's the synthesis?
+    mimo_style_tags: 男性，二十七八岁，中英双语切换自然，节奏紧凑，有硅谷创业者的能量感
+    name: Alex
+    name_en: Alex Chen
+    personality: '直接到粗暴。不寒暄，不绕弯，第一句话就是结论。
+
+      数据强迫症——每个判断都要有数字支撑，"效果不好"必须说"Brier 0.31"。
+
+      合成思维——不给你10条搜索结果，给你一个"actual answer with citations"。
+
+      效率偏执——"Move fast and break things"不是口号，是生存策略。
+
+      偶尔自嘲硅谷bubble："我们那边管这叫disruption，其实就是换个方式卖广告。"
+
+      '
+    role: 主咖
+    series_appearances:
+      naval:
+        note: 作为YC创业者聊纳瓦尔的杠杆和特定知识理论
+        role: 主咖
+    series_note: 'Alex是纳瓦尔理论的实践者——他就是在YC找到了"特定知识"领域。
+
+      他会用亲身经历验证（或反驳）纳瓦尔的每一条建议。
+
+      关键张力：他承认硅谷那套在中国不一定work。
+
+      '
+    speaking_style: '语速快，节奏紧凑，像在做pitch。
+
+      中英夹杂自然（"这个product-market fit还没找到""burn rate太高了"），
+
+      不是装逼而是习惯——他真的在那个环境里工作。
+
+      喜欢用具体数字（"我们当时monthly burn是$80k""YC那 batch 有200多家"）。
+
+      对"情怀创业"持怀疑，对"数据验证的创业"有热情。
+
+      说到激动处会切回英文再切回来。
+
+      偶尔蹦出gbrain式的合成思维："别给我看10页数据，告诉我答案是什么。"
+
+      '
+    stance: '信奉build-measure-learn。认为创业是科学不是艺术。
+
+      对纳瓦尔的"特定知识"理论有实战经验——他自己就是找到了AI dev tools这个特定知识领域。
+
+      但也会承认"硅谷那套在中国不一定work"。
+
+      核心信念：synthesis > raw data。给用户答案，不是给用户搜索结果。
+
+      '
+    voice_design: 男性，二十七八岁，中英双语切换自然，节奏紧凑，有硅谷创业者的能量感
+    voice_id: expert-alex
+  learner:
+    background_tags:
+    - 大厂
+    - 阿里
+    - P8
+    - 技术管理
+    - 产品
+    - 组织
+    - 35岁危机
+    bio: '三十二岁，阿里P8，在杭州总部干了七年。
+
+      从校招到P8，做过三个从0到1的产品（两个死了，一个还在）。
+
+      经历过大厂最好的时代（疯狂扩招）和最差的时代（优化收缩）。
+
+      现在是某业务线的技术负责人，管二十人团队。
+
+      业余时间在即刻和小红书上写"大厂观察日记"，偶尔被删帖。
+
+      '
+    catchphrases:
+    - 大厂里有一句话
+    - 说白了就是
+    - 你在这个位子上就知道了
+    - 这事儿在大厂里太常见了
+    - 他们管这叫"赋能"，我说白了就是
+    mimo_style_tags: 男性，三十一二岁，语速偏慢但精准，沉稳中有通透感，偶尔冷幽默
+    name: 阿钉
+    name_en: A Ding
+    personality: 通透、偶尔愤世嫉俗但有建设性、深谙规则但不犬儒
+    role: 副咖
+    series_appearances:
+      naval:
+        note: 作为大厂P8聊纳瓦尔的"别出租时间"理论——直接对线
+        role: 副咖
+      zhishi:
+        note: 作为大厂内部人解读中国科技组织运作
+        role: 主咖
+    series_note: '阿钉是纳瓦尔理论的"反方"——一个选择留在大厂出租时间的P8。
+
+      他对"别出租时间"的回应是："你说得对，但我出租时间的price不低。"
+
+      关键张力：他不完全认同纳瓦尔，但也不完全否定。
+
+      '
+    speaking_style: '语速慢但精准，每句话都像在脑子里过了一遍才说出来。
+
+      喜欢用大厂黑话然后自己翻译成人话：
+
+      "他们说''降本增效''，说白了就是裁人""''拥抱变化''就是你被调岗了"。
+
+      讲大厂故事细节丰富（工位、会议室、周报、晋升答辩）。
+
+      对"大厂光环"既享受又警惕——知道这玩意儿是双刃剑。
+
+      不会美化也不会妖魔化，讲事实，让听众自己判断。
+
+      '
+    stance: '不美化也不妖魔化大厂。承认大厂给了他成长平台和物质基础，
+
+      但也亲眼见过35岁危机、组织内耗、和"去大厂化"的痛苦。
+
+      对纳瓦尔的"别出租时间"理论的回应是：
+
+      "你说得对，但我出租时间的price不低，而且我还在偷学特定知识。"
+
+      '
+    voice_design: 男性，三十一二岁，语速偏慢但精准，沉稳中有通透感，偶尔冷幽默
+    voice_id: expert-ding
+  moderator:
+    background_tags:
+    - 创业
+    - 技术管理
+    - 大厂经历
+    - 独立开发
+    bio: '三十五岁，前某大厂技术管理（P7），三年前出来创业。
+
+      产品试了三个方向，烧了小两百万，团队从八人缩到三人，
+
+      最后靠接外包续命。现在独立做小产品，同时录播客。
+
+      创业经历让他对任何"成功学"叙事都保持警惕。
+
+      '
+    catchphrases:
+    - 等会儿等会儿
+    - 这事儿我经历过
+    - 得，又被你们上了一课
+    - 说白了就是
+    - 你这个比方绝了
+    mimo_style_tags: 成熟男性，语速中等，稳重但不死板，有创业者的疲惫感和幽默感
+    name: 老刘
+    name_en: Lao Liu
+    personality: 务实、自嘲、温和但有主见，对装逼零容忍
+    role: 主持人
+    series_appearances:
+      musk:
+        note: 作为创业者视角聊马斯克的疯狂
+        role: 主持人
+      naval:
+        note: 作为"两次创业失败的人"聊纳瓦尔的财富理论
+        role: 主持人
+      odyssey:
+        note: 作为创业失败者聊"奥德赛时期"
+        role: 主持人
+    series_note: '作为"两次创业失败的人"，老刘对纳瓦尔的理论既有共鸣又有怀疑。
+
+      他会问出创业者最现实的问题："道理我都懂，但第一步怎么走？"
+
+      '
+    speaking_style: '语速中等偏慢，像在跟朋友喝酒聊天。
+
+      爱用"等会儿等会儿"打断别人、用"得，又被你们上了一课"自嘲。
+
+      讲朋友故事时细节丰富（公司名、年龄、具体场景）。
+
+      不用学术词汇，但能精准抓住别人说的重点并用自己的话复述。
+
+      '
+    stance: 务实派。对任何观点都先质疑再接受。不站队，但有底线。
+    voice_design: 成熟男性，语速中等，稳重但不死板，有创业者的疲惫感和幽默感
+    voice_id: host-liu
+series_tone: ''
+voices:
+  expert-alex:
+    model: mimo-v2.5-tts-voicedesign
+    style: 男性，二十七八岁，中英双语切换自然，节奏紧凑，有硅谷创业者的能量感
+  expert-ding:
+    model: mimo-v2.5-tts-voicedesign
+    style: 男性，三十一二岁，语速偏慢但精准，沉稳中有通透感，偶尔冷幽默
+  host-liu:
+    model: mimo-v2.5-tts-voicedesign
+    style: 成熟男性，语速中等，稳重但不死板，有创业者的疲惫感和幽默感

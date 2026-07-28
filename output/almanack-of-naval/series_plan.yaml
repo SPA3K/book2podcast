@@ -1,0 +1,126 @@
+series_title: 纳瓦尔的棋盘：财富、判断力与幸福的三重博弈
+series_description: 一个创业失败者、一个硅谷信徒和一个大厂守门人，用各自的“坑”和“赢”，拆解《纳瓦尔宝典》里的每一条财富与幸福规则。
+core_theme: 用特定知识创造财富，同时刻意练习幸福。
+all_stories:
+- story_title: 赚钱是一项可习得的技能
+  chapter_source: 2
+  summary: 纳瓦尔声称，即使身无分文被扔到异国，他也能在5-10年内重新富有，因为他掌握了“赚钱”这项技能。他认为赚钱和努力程度无关，重要的是知道做什么、和谁做、何时做。
+  key_quote: 赚钱不是一件想做就能做的事情，而是一门需要学习的技能。
+  emotional_weight: high
+- story_title: 找到你的特定知识
+  chapter_source: 2
+  summary: 纳瓦尔提出“特定知识”概念，指那些无法通过培训获得、属于你天赋领域的独特知识。他认为这是积累财富的核心，并需要通过“杠杆”来放大它。
+  key_quote: 找到天赋所在，积累专长。
+  emotional_weight: high
+- story_title: 承担责任与杠杆
+  chapter_source: 2
+  summary: 财富创造需要承担责任（风险），并通过杠杆（资本、代码、媒体）来放大收益。纳瓦尔鼓励创立企业或买入股权，而不是出租时间。
+  key_quote: 创立企业或买入股权，找到杠杆。
+  emotional_weight: medium
+- story_title: 用判断力赚钱
+  chapter_source: 2
+  summary: 在杠杆时代，一个正确的判断可以赢得一切。判断力被严重低估，它源于清晰思考和对长期后果的认知。
+  key_quote: 在杠杆时代，一个正确的决策可以帮你赢得一切。
+  emotional_weight: high
+- story_title: 摆脱自我束缚，清晰思考
+  chapter_source: 3
+  summary: 纳瓦尔认为，要做出好判断，必须摆脱自我欺骗和情绪束缚，认清世界真相。他强调学习决策技巧、使用心智模型和大量阅读。
+  key_quote: 真正聪明的人，从不走捷径。
+  emotional_weight: medium
+- story_title: 幸福是一种后天技能
+  chapter_source: 4
+  summary: 纳瓦尔将自己幸福指数从2-3分提升到9分，他认为幸福与基因、选择无关，而是一种可以像锻炼肌肉一样后天习得的技能。
+  key_quote: 幸福是一种与个体密切相关、可以后天习得的技能。
+  emotional_weight: high
+- story_title: 欲望与嫉妒是幸福之敌
+  chapter_source: 4
+  summary: 纳瓦尔指出，不开心源于欲望过多，而嫉妒是看到别人拥有自己想要的东西。他主张活在当下，保持心境平和，从好习惯中获取幸福。
+  key_quote: 嫉妒是幸福的敌人。
+  emotional_weight: medium
+- story_title: 救赎靠自己
+  chapter_source: 5
+  summary: 医生、教练、智者都不能直接给你健康、强壮或富有。最终必须自我负责。选择做自己想做的事，倾听内心真实的声音。
+  key_quote: 医生不能让你健康……最终，你必须自己负起责任。救赎靠自己。
+  emotional_weight: high
+- story_title: 生命的意义是私人问题
+  chapter_source: 6
+  summary: 生命的意义没有普世答案，每个人都必须自己寻找。重要的是深入思考的过程，答案会成为生活的根基。同时，生命也可能没有客观意义。
+  key_quote: 生命的意义是一个私人问题。每个人都必须找到自己生命的意义。
+  emotional_weight: high
+episodes:
+- episode_number: 1
+  episode_title: “我烧了200万，你教我赚钱？”
+  source_chapters: 序言、第2章（部分）
+  stories:
+  - story_title: 赚钱是一项可习得的技能
+    chapter_source: 2
+    summary: 纳瓦尔声称，即使身无分文被扔到异国，他也能在5-10年内重新富有，因为他掌握了“赚钱”这项技能。他认为赚钱和努力程度无关，重要的是知道做什么、和谁做、何时做。
+    key_quote: 赚钱不是一件想做就能做的事情，而是一门需要学习的技能。
+  - story_title: 找到你的特定知识
+    chapter_source: 2
+    summary: 纳瓦尔提出“特定知识”概念，指那些无法通过培训获得、属于你天赋领域的独特知识。他认为这是积累财富的核心，并需要通过“杠杆”来放大它。
+    key_quote: 找到天赋所在，积累专长。
+  - story_title: 承担责任与杠杆
+    chapter_source: 2
+    summary: 财富创造需要承担责任（风险），并通过杠杆（资本、代码、媒体）来放大收益。纳瓦尔鼓励创立企业或买入股权，而不是出租时间。
+    key_quote: 创立企业或买入股权，找到杠杆。
+  hook: 老刘开场自嘲：“我前两年烧了快两百万，今天请来两位‘成功人士’，教我怎么‘学习赚钱’。Alex，你那个AI公司卖掉时，赚的是‘技能’还是运气？阿钉，你一个P8，算‘出租时间’还是‘特定知识’？”
+  emotional_arc: 自嘲质疑 → 理论灌输 → 现实碰撞 → 陷入沉思
+  closing: 老刘总结：“所以，赚钱不是‘想’，是‘学’。但学什么？是学Alex的‘找PMF’，还是学阿钉的‘选对公司’？下集我们聊，你到底该用什么‘杠杆’去撬动财富。”
+  closing_transition: 杠杆找到了，但怎么判断，什么时候用？这事儿，可能比杠杆本身更烧脑。
+  duration_hint: medium
+- episode_number: 2
+  episode_title: 杠杆、判断力，和你在大厂里‘偷’的那些知识
+  source_chapters: 第2章（剩余）、第3章
+  stories:
+  - story_title: 用判断力赚钱
+    chapter_source: 2
+    summary: 在杠杆时代，一个正确的判断可以赢得一切。判断力被严重低估，它源于清晰思考和对长期后果的认知。
+    key_quote: 在杠杆时代，一个正确的决策可以帮你赢得一切。
+  - story_title: 摆脱自我束缚，清晰思考
+    chapter_source: 3
+    summary: 纳瓦尔认为，要做出好判断，必须摆脱自我欺骗和情绪束缚，认清世界真相。他强调学习决策技巧、使用心智模型和大量阅读。
+    key_quote: 真正聪明的人，从不走捷径。
+  hook: Alex开场抛出数据：“我们那批YC公司，200家，最后拿到A轮的不超过20%。活下来的，不是最努力的，是在某个点上做出了一个‘正确判断’的。老刘，你两次创业失败，是卡在哪个判断上了？”
+  emotional_arc: 数据冲击 → 理论深化 → 个人伤疤暴露 → 聚焦现实困境
+  closing: 阿钉慢悠悠说：“大厂里做P8，其实每天都在做判断。但我的判断力，和纳瓦尔说的，是一回事吗？还是只是‘向上管理’的判断力？”
+  closing_transition: 判断力决定了你怎么赚钱，但纳瓦尔后半本说，赚钱是为了幸福。这逻辑，我一个在大厂‘出租时间’的人，总觉得哪里怪怪的。
+  duration_hint: medium
+- episode_number: 3
+  episode_title: 幸福可以练习吗？一个P8的‘出租时间’与‘偷学’之道
+  source_chapters: 第4章、第5章（部分）
+  stories:
+  - story_title: 幸福是一种后天技能
+    chapter_source: 4
+    summary: 纳瓦尔将自己幸福指数从2-3分提升到9分，他认为幸福与基因、选择无关，而是一种可以像锻炼肌肉一样后天习得的技能。
+    key_quote: 幸福是一种与个体密切相关、可以后天习得的技能。
+  - story_title: 欲望与嫉妒是幸福之敌
+    chapter_source: 4
+    summary: 纳瓦尔指出，不开心源于欲望过多，而嫉妒是看到别人拥有自己想要的东西。他主张活在当下，保持心境平和，从好习惯中获取幸福。
+    key_quote: 嫉妒是幸福的敌人。
+  - story_title: 救赎靠自己
+    chapter_source: 5
+    summary: 医生、教练、智者都不能直接给你健康、强壮或富有。最终必须自我负责。选择做自己想做的事，倾听内心真实的声音。
+    key_quote: 医生不能让你健康……最终，你必须自己负起责任。救赎靠自己。
+  hook: 阿钉开场：“纳瓦尔说幸福是技能，可以练。我每天开八个会，写周报到深夜，我的‘技能练习’就是‘深呼吸’吗？Alex，你YC冲刺时幸福指数几分？”
+  emotional_arc: 共鸣好奇 → 自嘲对比 → 理论冲击 → 严肃自省
+  closing: 老刘说：“得，又被纳瓦尔上了一课。但他说的‘做自己’，跟我这‘接外包续命’的自己，是同一个自己吗？下集，咱们聊聊他那些听起来有点‘玄’的哲学。”
+  closing_transition: 当财富和幸福的方法论都讲完了，最后一个问题浮出水面：这一切，到底是为了什么？
+  duration_hint: medium
+- episode_number: 4
+  episode_title: 意义的尽头是选择：给所有还在‘棋盘’上的人
+  source_chapters: 第5章（剩余）、结语
+  stories:
+  - story_title: 生命的意义是私人问题
+    chapter_source: 6
+    summary: 生命的意义没有普世答案，每个人都必须自己寻找。重要的是深入思考的过程，答案会成为生活的根基。同时，生命也可能没有客观意义。
+    key_quote: 生命的意义是一个私人问题。每个人都必须找到自己生命的意义。
+  hook: 老刘开场：“聊到最后，纳瓦尔抛出终极问题：生命意义是什么？他给了三个答案。今天，咱们仨也各用一句话，给这个系列做个总结。Alex，你先来，‘合成’一下。”
+  emotional_arc: 宏大叙事 → 理性解构 → 感性回归 → 平静总结
+  closing: 老刘：“这期聊完，我反而更清楚了。纳瓦尔的‘宝典’不是答案，是一面镜子。照出Alex的锐气，阿钉的通透，还有我这个‘失败者’的……嗯，还在牌桌上的韧劲。谢谢两位，也谢谢大家。这棋盘，咱们还得继续下。”
+  closing_transition: 无（系列完结）
+  duration_hint: long
+cross_episode_threads:
+- “道理我都懂，但第一步怎么走？”——老刘代表所有读者提出的终极实践问题，贯穿对“特定知识”、“判断力”、“幸福练习”的讨论。
+- “出租时间 vs. 创造价值”的辩论——阿钉（大厂P8）与Alex（创业者）、老刘（独立开发者）的立场冲突，是对纳瓦尔“别出租时间”理论最具体的现实检验。
+- “硅谷经验在中国语境下的适用性”——Alex的YC经历与阿钉、老刘的国内大厂/创业经历不断碰撞，探讨普适原则与本土现实的落差。

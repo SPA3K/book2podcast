@@ -1,0 +1,14 @@
+# b2p — Book to Podcast dependencies
+# Core
+ebooklib>=0.18
+pypdf>=3.0
+beautifulsoup4>=4.12
+pyyaml>=6.0
+pydub>=0.25.1
+numpy>=1.24
+
+# Audio (optional, for MP3 output)
+# pip install pydub
+# Also needs ffmpeg: apt install ffmpeg
+
+# TTS is via HTTP API (mimo-v2.5-tts-voicedesign), no extra deps needed

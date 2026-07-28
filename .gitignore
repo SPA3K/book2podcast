@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Environment
+.env
+
+# Large files
+*.mp3
+*.wav
+*.zip
+*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Competitor research repos
+SoulX-Podcast/
+Twocast/
+mulmocast-cli.zip
+podcastfy.zip
+SoulX-Podcast.zip
+Twocast.zip
+book-to-podcast.zip
+
+# Generated audio
+output/*/tts_full/
+output/*/audio/
+output/*/*.mp3
+
+# Output working files
+output/*/book.txt
+output/*/chapters.json
+output/*/__pycache__/
+output/*/ch*_content.txt
+output/*/ch*_下半篇.txt
+output/*/*_raw.json
+output/*/*.txt
+output/*/*.pyc
+output/*/raw/
+
+# Old versions
+book-to-podcast/
+
+# Input text dumps
+input/

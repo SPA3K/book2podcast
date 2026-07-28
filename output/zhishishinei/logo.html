@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@font-face {
+  font-family: 'LocalChinese';
+  src: local('WenQuanYi Zen Hei');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 1024px;
+  height: 1024px;
+  overflow: hidden;
+  font-family: 'WenQuanYi Zen Hei', 'LocalChinese', 'Noto Sans SC', sans-serif;
+}
+
+.container {
+  width: 1024px;
+  height: 1024px;
+  background: linear-gradient(160deg, #0a1628 0%, #111d35 30%, #0d1a2e 60%, #081420 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Subtle grid pattern overlay */
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+  background-size: 52px 52px;
+  z-index: 1;
+}
+
+/* Decorative circles */
+.circle-outer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 700px;
+  border: 1px solid rgba(212, 175, 55, 0.08);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.circle-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(212, 175, 55, 0.06);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Glowing orb accents */
+.glow-1 {
+  position: absolute;
+  top: 120px;
+  right: 100px;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.glow-2 {
+  position: absolute;
+  bottom: 150px;
+  left: 80px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(74, 158, 255, 0.05) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* Content wrapper */
+.content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Book icon at top */
+.book-icon {
+  position: relative;
+  width: 140px;
+  height: 100px;
+  margin-bottom: 20px;
+}
+
+.book-icon .book-page {
+  position: absolute;
+  width: 55px;
+  height: 75px;
+  border-radius: 3px;
+}
+
+.book-icon .book-page.left {
+  left: 5px;
+  top: 12px;
+  transform: rotate(-10deg);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.08) 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.35);
+}
+
+.book-icon .book-page.right {
+  right: 5px;
+  top: 12px;
+  transform: rotate(10deg);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.08) 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.35);
+}
+
+.book-icon .book-page.center {
+  left: 42px;
+  top: 5px;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.35) 0%, rgba(212, 175, 55, 0.15) 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+}
+
+/* Lines on book pages */
+.book-icon .book-page.left::after,
+.book-icon .book-page.right::after,
+.book-icon .book-page.center::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.3);
+}
+
+.book-icon .book-page.left::after { top: 20px; }
+.book-icon .book-page.right::after { top: 20px; }
+.book-icon .book-page.center::after { top: 18px; }
+
+.book-icon .book-page.left::before,
+.book-icon .book-page.right::before,
+.book-icon .book-page.center::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.25);
+}
+
+.book-icon .book-page.left::before { top: 30px; }
+.book-icon .book-page.right::before { top: 30px; }
+.book-icon .book-page.center::before { top: 28px; }
+
+/* Three figures silhouette area */
+.figures {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 50px;
+  margin: 15px 0 15px 0;
+  position: relative;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.figure .head {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.figure .body {
+  width: 78px;
+  height: 100px;
+  border-radius: 39px 39px 10px 10px;
+}
+
+/* Human figures - warm gold gradient */
+.figure.human .head {
+  background: linear-gradient(135deg, #d4af37 0%, #c9a82c 50%, #b8960f 100%);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+}
+
+.figure.human .body {
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.3) 0%, rgba(212, 175, 55, 0.08) 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.3);
+}
+
+.figure.human.left {
+  transform: translateY(5px);
+}
+
+.figure.human.right {
+  transform: translateY(5px);
+}
+
+/* AI figure - techy blue glow with diamond indicator */
+.figure.ai .head {
+  background: linear-gradient(135deg, #4a9eff 0%, #2d7dd2 50%, #1a6bc4 100%);
+  box-shadow: 0 0 30px rgba(74, 158, 255, 0.4), 0 0 60px rgba(74, 158, 255, 0.15);
+  border: 2px solid rgba(74, 158, 255, 0.5);
+  position: relative;
+}
+
+/* AI diamond indicator on head */
+.figure.ai .head::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 3px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.figure.ai .body {
+  background: linear-gradient(180deg, rgba(74, 158, 255, 0.25) 0%, rgba(74, 158, 255, 0.05) 100%);
+  border: 1.5px solid rgba(74, 158, 255, 0.3);
+  position: relative;
+}
+
+/* AI circuit pattern on body */
+.figure.ai .body::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(74, 158, 255, 0.4);
+  border-radius: 5px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.figure.ai .body::after {
+  content: '';
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: rgba(74, 158, 255, 0.3);
+  border-radius: 2px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* "AI" label under the AI figure */
+.ai-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(74, 158, 255, 0.6);
+  letter-spacing: 4px;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+/* Divider line */
+.divider {
+  width: 300px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.4) 30%, rgba(212, 175, 55, 0.7) 50%, rgba(212, 175, 55, 0.4) 70%, transparent 100%);
+  margin: 20px 0;
+  position: relative;
+}
+
+.divider::before {
+  content: '◆';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(212, 175, 55, 0.7);
+  font-size: 10px;
+  background: #0d1a2e;
+  padding: 0 10px;
+}
+
+/* Main title */
+.title-main {
+  font-size: 90px;
+  font-weight: 900;
+  color: #d4af37;
+  text-shadow: 
+    0 0 40px rgba(212, 175, 55, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+  letter-spacing: 14px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 30px;
+  font-weight: 400;
+  color: rgba(200, 210, 230, 0.7);
+  letter-spacing: 3px;
+  text-align: center;
+  margin-top: 5px;
+}
+
+/* Bottom badge */
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 35px;
+  padding: 12px 32px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 30px;
+  background: rgba(212, 175, 55, 0.04);
+}
+
+.badge .ep {
+  font-size: 22px;
+  font-weight: 500;
+  color: rgba(212, 175, 55, 0.65);
+  letter-spacing: 3px;
+}
+
+.badge .dot {
+  width: 5px;
+  height: 5px;
+  background: rgba(212, 175, 55, 0.4);
+  border-radius: 50%;
+}
+
+.badge .ai-tag {
+  font-size: 18px;
+  font-weight: 500;
+  color: rgba(74, 158, 255, 0.65);
+  letter-spacing: 2px;
+}
+
+/* Corner decorations */
+.corner {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  z-index: 2;
+}
+
+.corner::before, .corner::after {
+  content: '';
+  position: absolute;
+  background: rgba(212, 175, 55, 0.18);
+}
+
+.corner-tl { top: 40px; left: 40px; }
+.corner-tl::before { top: 0; left: 0; width: 30px; height: 1px; }
+.corner-tl::after { top: 0; left: 0; width: 1px; height: 30px; }
+
+.corner-tr { top: 40px; right: 40px; }
+.corner-tr::before { top: 0; right: 0; width: 30px; height: 1px; }
+.corner-tr::after { top: 0; right: 0; width: 1px; height: 30px; }
+
+.corner-bl { bottom: 40px; left: 40px; }
+.corner-bl::before { bottom: 0; left: 0; width: 30px; height: 1px; }
+.corner-bl::after { bottom: 0; left: 0; width: 1px; height: 30px; }
+
+.corner-br { bottom: 40px; right: 40px; }
+.corner-br::before { bottom: 0; right: 0; width: 30px; height: 1px; }
+.corner-br::after { bottom: 0; right: 0; width: 1px; height: 30px; }
+
+/* Subtle floating particles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.p1 { width: 4px; height: 4px; background: rgba(212, 175, 55, 0.25); top: 150px; left: 200px; }
+.p2 { width: 3px; height: 3px; background: rgba(74, 158, 255, 0.25); top: 280px; right: 170px; }
+.p3 { width: 5px; height: 5px; background: rgba(212, 175, 55, 0.18); bottom: 230px; left: 150px; }
+.p4 { width: 3px; height: 3px; background: rgba(212, 175, 55, 0.2); top: 190px; right: 230px; }
+.p5 { width: 4px; height: 4px; background: rgba(74, 158, 255, 0.18); bottom: 280px; right: 190px; }
+.p6 { width: 3px; height: 3px; background: rgba(212, 175, 55, 0.15); top: 350px; left: 120px; }
+
+/* Subtle reference text */
+.ref-text {
+  position: absolute;
+  bottom: 95px;
+  font-size: 15px;
+  color: rgba(200, 210, 230, 0.12);
+  letter-spacing: 10px;
+  z-index: 1;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Corner decorations -->
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+  
+  <!-- Decorative elements -->
+  <div class="circle-outer"></div>
+  <div class="circle-inner"></div>
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+  
+  <!-- Particles -->
+  <div class="particle p1"></div>
+  <div class="particle p2"></div>
+  <div class="particle p3"></div>
+  <div class="particle p4"></div>
+  <div class="particle p5"></div>
+  <div class="particle p6"></div>
+  
+  <!-- Main content -->
+  <div class="content">
+    <!-- Book icon -->
+    <div class="book-icon">
+      <div class="book-page left"></div>
+      <div class="book-page center"></div>
+      <div class="book-page right"></div>
+    </div>
+    
+    <!-- Three figures -->
+    <div class="figures">
+      <div class="figure human left">
+        <div class="head"></div>
+        <div class="body"></div>
+      </div>
+      <div class="figure ai">
+        <div class="head"></div>
+        <div class="body"></div>
+        <div class="ai-label">AI</div>
+      </div>
+      <div class="figure human right">
+        <div class="head"></div>
+        <div class="body"></div>
+      </div>
+    </div>
+    
+    <!-- Divider -->
+    <div class="divider"></div>
+    
+    <!-- Main title -->
+    <div class="title-main">三个人一本书</div>
+    
+    <!-- Subtitle -->
+    <div class="subtitle">两个AI智能体聊透中国经济</div>
+    
+    <!-- Badge -->
+    <div class="badge">
+      <span class="ep">EP.01</span>
+      <span class="dot"></span>
+      <span class="ai-tag">AI × 人文</span>
+    </div>
+  </div>
+  
+  <!-- Subtle reference -->
+  <div class="ref-text">置 身 事 内</div>
+</div>
+</body>
+</html>
