@@ -1,0 +1,15 @@
+# AI对抗数学家篇 — TTS 音色配置（gen_tts.py 格式）
+# name 必须与 chunks.json 的 speaker 完全一致
+characters:
+  - name: 老刘
+    voice_id: 老刘
+    voice_design: "男性，四十岁，沉稳，自然，正常语速，温和，随和，聊天语气"
+    mimo_style_tags: ""
+  - name: 顾淮
+    voice_id: 顾淮
+    voice_design: "男性，三十一二岁，温和理性，条理清晰，大学教师气质，讲到专业处略微沉稳，偶尔带一点不动声色的幽默"
+    mimo_style_tags: ""
+  - name: Alex
+    voice_id: Alex
+    voice_design: "男性，二十七八岁，中英双语切换自然，节奏紧凑，有硅谷创业者的能量感"
+    mimo_style_tags: ""

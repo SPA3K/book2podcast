@@ -156,13 +156,15 @@ def load_character_voices(characters_path: Path) -> dict:
     for role_key in ["moderator", "expert", "learner"]:
         c = hosts.get(role_key, {})
         if c and "name" in c:
-            mapping[c["name"]] = {
+            # 用 voice_id 做 key（chunks 里用的是 voice_id）
+            voice_id = c.get("voice_id", c["name"])
+            mapping[voice_id] = {
                 "voice_design": c.get("voice_design", ""),
                 "mimo_style_tags": c.get("mimo_style_tags", ""),
             }
     if not mapping:
         for c in data.get("characters", []):
-            mapping[c["name"]] = {
+            mapping[c.get("voice_id", c["name"])] = {
                 "voice_design": c.get("voice_design", ""),
                 "mimo_style_tags": c.get("mimo_style_tags", ""),
             }
@@ -298,6 +300,25 @@ def main() -> int:
         gap_diff_ms=args.gap_diff,
     )
     print(json.dumps(result, indent=2, ensure_ascii=False))
+
+    # Audit what we just wrote. A slowed or mis-sampled episode looks perfectly
+    # normal on disk (correct size, correct extension) and only fails when a
+    # human listens — buffet-selfsave shipped 1.5x slow this way. Non-zero exit
+    # so the pipeline treats it as a failed generation, not a warning.
+    try:
+        from b2p.audio_audit import audit
+        if input_path.suffix == ".json":
+            ok, msg = audit(input_path, output_path)
+            print(msg)
+            if not ok:
+                print("AUDIO AUDIT FAILED — do not ship this file",
+                      file=sys.stderr)
+                return 1
+        else:
+            print("(audio audit skipped: input is .md, no chunks.json to audit)")
+    except Exception as e:  # noqa: BLE001
+        # Never mask a real generation failure behind an audit crash, but do say so.
+        print(f"(audio audit skipped: {type(e).__name__}: {e})", file=sys.stderr)
     return 0
 
 

@@ -1,0 +1,48 @@
+# 播客生产循环 LoopX 配置
+# 
+# 工作流：数据采集 → 选题推荐 → [HIL] → 大纲 → 逐字稿 → 质检 → TTS → 发布
+#
+# 用法（在WSL2项目目录下）：
+#   cd ~/workspace/book-to-podcast
+#   loopx start-goal --guided --project . --goal-text "播客生产循环：数据驱动选题到发布"
+
+[goal]
+text = "播客生产循环：数据驱动选题到发布"
+description = """
+每天自动采集小宇宙数据 → 分析趋势推荐选题 → 用户确认(HIL) → 
+生成大纲 → 生成逐字稿 → 质量检查 → TTS生成 → 发布到小宇宙
+"""
+
+[gates]
+# HIL 门控点：必须人工确认才能继续
+hil_checkpoints = [
+    "topic_selection",      # 选题确认
+    "outline_review",       # 大纲审核
+    "script_review",        # 逐字稿审核
+    "pre_publish",          # 发布前确认
+]
+
+[quota]
+# 每天最多执行3个生产步骤（防止失控）
+daily_slots = 3
+# 选题推荐每天1次
+topic_engine_daily = 1
+
+[todos]
+# 初始任务模板
+initial = [
+    { id = "data_collect", text = "采集小宇宙数据快照", gate = "auto" },
+    { id = "analyze_trend", text = "分析播放趋势和基准对比", gate = "auto" },
+    { id = "recommend_topic", text = "推荐TOP5选题", gate = "topic_selection" },
+    { id = "generate_outline", text = "生成大纲草稿", gate = "outline_review" },
+    { id = "generate_script", text = "生成逐字稿初版", gate = "script_review" },
+    { id = "quality_check", text = "三层去重+质量检查", gate = "auto" },
+    { id = "tts_generate", text = "TTS生成+音色抽检", gate = "auto" },
+    { id = "publish", text = "发布到小宇宙", gate = "pre_publish" },
+]
+
+[evidence]
+# 证据日志路径
+log_dir = "data/loopx_evidence/"
+# 保存每步的输入输出
+capture_io = true

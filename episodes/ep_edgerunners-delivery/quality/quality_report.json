@@ -1,0 +1,30 @@
+{
+  "total_chunks": 74,
+  "dedup": {
+    "l1_count": 0,
+    "l2_count": 0,
+    "merged_count": 0,
+    "candidates": []
+  },
+  "quality": {
+    "total_issues": 1,
+    "critical": 0,
+    "warning": 1,
+    "issues": [
+      {
+        "type": "character_inactivation",
+        "severity": "warning",
+        "description": "人设未激活：'老刘'的故事/经历占比仅12%(3/26)",
+        "details": {
+          "speaker": "老刘",
+          "character_type": "startup_founder",
+          "story_count": 3,
+          "total_chunks": 26,
+          "story_ratio": 0.115
+        },
+        "affected_count": 3
+      }
+    ]
+  },
+  "pro_review": null
+}

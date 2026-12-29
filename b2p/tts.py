@@ -164,14 +164,16 @@ def load_character_voices(characters_path: Path) -> dict:
     for role_key in ["moderator", "expert", "learner"]:
         c = hosts.get(role_key, {})
         if c and "name" in c:
-            mapping[c["name"]] = {
+            # 用 voice_id 做 key（chunks 里用的是 voice_id）
+            voice_id = c.get("voice_id", c["name"])
+            mapping[voice_id] = {
                 "voice_design": c.get("voice_design", ""),
                 "mimo_style_tags": c.get("mimo_style_tags", ""),
             }
     # Fallback: old format
     if not mapping:
         for c in data.get("characters", []):
-            mapping[c["name"]] = {
+            mapping[c.get("voice_id", c["name"])] = {
                 "voice_design": c.get("voice_design", ""),
                 "mimo_style_tags": c.get("mimo_style_tags", ""),
             }

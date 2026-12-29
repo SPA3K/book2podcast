@@ -361,40 +361,351 @@ class DedupPipeline:
 def main():
     """命令行快速检测"""
     import argparse
-    parser = argparse.ArgumentParser(description="三层重复语段检测")
+    parser = argparse.ArgumentParser(description="三层重复语段检测 + 内容质量分析")
     parser.add_argument("chunks_json", help="对话数据 JSON")
     parser.add_argument("--l1-threshold", type=float, default=0.55)
     parser.add_argument("--l2-threshold", type=float, default=0.65)
     parser.add_argument("--prompt-only", action="store_true", help="只输出 L3 prompt")
     parser.add_argument("--json", action="store_true", help="输出 JSON 格式")
+    parser.add_argument("--quality", action="store_true", help="运行内容质量检测")
+    parser.add_argument("--quality-only", action="store_true", help="只运行内容质量检测（跳过去重）")
+    parser.add_argument("--example-threshold", type=float, default=0.3, help="例子单一性阈值")
+    parser.add_argument("--pattern-min-count", type=int, default=5, help="模式化回应最小次数")
+    parser.add_argument("--story-min-ratio", type=float, default=0.2, help="人设故事最小占比")
     args = parser.parse_args()
 
     chunks = json.loads(open(args.chunks_json).read())
-    pipeline = DedupPipeline(chunks, args.l1_threshold, args.l2_threshold)
-    candidates = pipeline.run()
-
-    if args.prompt_only:
-        print(pipeline.get_l3_prompt())
-    elif args.json:
-        output = []
-        for c in candidates:
-            output.append({
-                "idx_a": c.idx_a, "idx_b": c.idx_b,
-                "speaker_a": c.speaker_a, "speaker_b": c.speaker_b,
-                "text_a": c.text_a[:100], "text_b": c.text_b[:100],
-                "score_l1": c.score_l1, "score_l2": c.score_l2,
-                "combined": round(c.combined_score, 4),
-                "reason": c.reason,
-            })
-        print(json.dumps(output, ensure_ascii=False, indent=2))
-    else:
+    
+    # 内容质量检测
+    if args.quality or args.quality_only:
         print(f"\n{'='*60}")
-        print(pipeline.report.summary())
+        print("内容质量检测")
         print(f"{'='*60}")
-        for c in candidates:
-            print(f"\n  [{c.idx_a}] {c.speaker_a}: {c.text_a[:80]}")
-            print(f"  [{c.idx_b}] {c.speaker_b}: {c.text_b[:80]}")
-            print(f"  → L1={c.score_l1:.3f} L2={c.score_l2:.3f} 综合={c.combined_score:.3f}")
+        
+        quality_pipeline = ContentQualityPipeline(
+            chunks,
+            example_threshold=args.example_threshold,
+            pattern_min_count=args.pattern_min_count,
+            story_min_ratio=args.story_min_ratio,
+        )
+        issues = quality_pipeline.run()
+        
+        print(f"\n{quality_pipeline.report.summary()}")
+        
+        if issues:
+            print(f"\n发现 {len(issues)} 个问题:")
+            for issue in issues:
+                severity_icon = "🔴" if issue.severity == "critical" else "🟡"
+                print(f"\n{severity_icon} [{issue.severity.upper()}] {issue.description}")
+                if issue.details.get("top_entities"):
+                    print(f"   高频: {issue.details['top_entities']}")
+                if issue.details.get("phrase"):
+                    print(f"   短语: {issue.details['phrase']}")
+                if issue.details.get("speaker"):
+                    print(f"   角色: {issue.details['speaker']}")
+        
+        if args.quality_only:
+            return
+    
+    # 重复检测（原有逻辑）
+    if not args.quality_only:
+        pipeline = DedupPipeline(chunks, args.l1_threshold, args.l2_threshold)
+        candidates = pipeline.run()
+
+        if args.prompt_only:
+            print(pipeline.get_l3_prompt())
+        elif args.json:
+            output = []
+            for c in candidates:
+                output.append({
+                    "idx_a": c.idx_a, "idx_b": c.idx_b,
+                    "speaker_a": c.speaker_a, "speaker_b": c.speaker_b,
+                    "text_a": c.text_a[:100], "text_b": c.text_b[:100],
+                    "score_l1": c.score_l1, "score_l2": c.score_l2,
+                    "combined": round(c.combined_score, 4),
+                    "reason": c.reason,
+                })
+            print(json.dumps(output, ensure_ascii=False, indent=2))
+        else:
+            print(f"\n{'='*60}")
+            print(pipeline.report.summary())
+            print(f"{'='*60}")
+            for c in candidates:
+                print(f"\n  [{c.idx_a}] {c.speaker_a}: {c.text_a[:80]}")
+                print(f"  [{c.idx_b}] {c.speaker_b}: {c.text_b[:80]}")
+                print(f"  → L1={c.score_l1:.3f} L2={c.score_l2:.3f} 综合={c.combined_score:.3f}")
+
+
+# ─── 内容质量检测 (Content Quality Analysis) ─────────────────
+
+@dataclass
+class ContentQualityIssue:
+    """内容质量问题"""
+    issue_type: str  # "example_monotony", "patterned_response", "character_inactivation"
+    severity: str  # "critical", "warning", "info"
+    description: str
+    details: dict = field(default_factory=dict)
+    affected_chunks: list[int] = field(default_factory=list)
+
+
+@dataclass 
+class ContentQualityReport:
+    """内容质量检测报告"""
+    total_chunks: int
+    issues: list[ContentQualityIssue] = field(default_factory=list)
+    
+    def summary(self) -> str:
+        critical = sum(1 for i in self.issues if i.severity == "critical")
+        warning = sum(1 for i in self.issues if i.severity == "warning")
+        lines = [
+            f"总语段数: {self.total_chunks}",
+            f"Critical Issues: {critical}",
+            f"Warnings: {warning}",
+        ]
+        return "\n".join(lines)
+
+
+# 高频例子实体词典
+EXAMPLE_ENTITIES = {
+    "career": ["体制内", "考公", "考编", "体制", "公务员", "铁饭碗", "大厂", "裁员", "被优化", "被裁", "35岁", "中年危机"],
+    "finance": ["房贷", "车贷", "理财", "投资", "股票", "基金", "收入", "工资"],
+    "startup": ["创业", "辞职", "自由职业", "副业", "兼职"],
+    "education": ["学历", "985", "211", "考研", "考博", "留学"],
+}
+
+# 模式化回应用语
+PATTERNED_RESPONSES = {
+    "agreement": ["我同意", "说得好", "说得对", "有道理", "深有体会", "精准", "太妙了", "这个比喻"],
+    "filler": ["嗯嗯", "对对对", "没错", "是的", "确实"],
+    "transition": ["好，欢迎回来", "现在我们聊聊", "接下来", "下一个", "我们继续"],
+}
+
+# 人设激活度关键词
+CHARACTER_STORY_INDICATORS = {
+    "startup_founder": ["我创业", "我当年", "我那时候", "第一次创业", "公司", "融资", "投资人", "产品", "用户"],
+    "big_company": ["我在阿里", "我在腾讯", "我在字节", "大厂", "P8", "P9", "晋升", "述职", "周报"],
+    "academic": ["研究", "论文", "实验", "数据", "理论", "假设", "验证"],
+}
+
+
+def detect_example_monotony(chunks: list[dict], threshold: float = 0.3) -> list[ContentQualityIssue]:
+    """
+    检测例子单一性问题
+    如果某个实体类别出现频率超过阈值，标记为问题
+    """
+    issues = []
+    total = len(chunks)
+    
+    for category, entities in EXAMPLE_ENTITIES.items():
+        # 统计每个实体的出现次数
+        entity_counts = {}
+        affected_indices = []
+        
+        for i, c in enumerate(chunks):
+            text = c.get("text", "")
+            for entity in entities:
+                if entity in text:
+                    entity_counts[entity] = entity_counts.get(entity, 0) + 1
+                    if i not in affected_indices:
+                        affected_indices.append(i)
+        
+        # 计算该类别的总出现次数
+        total_mentions = sum(entity_counts.values())
+        ratio = total_mentions / total if total > 0 else 0
+        
+        if ratio > threshold:
+            # 找出最高频的实体
+            top_entities = sorted(entity_counts.items(), key=lambda x: -x[1])[:3]
+            top_str = ", ".join([f"{e}({c}次)" for e, c in top_entities])
+            
+            issues.append(ContentQualityIssue(
+                issue_type="example_monotony",
+                severity="critical" if ratio > 0.5 else "warning",
+                description=f"例子单一：'{category}'类实体出现{total_mentions}次({ratio:.0%})，占比过高",
+                details={
+                    "category": category,
+                    "total_mentions": total_mentions,
+                    "ratio": round(ratio, 3),
+                    "top_entities": top_str,
+                },
+                affected_chunks=affected_indices[:10],  # 只保留前10个
+            ))
+    
+    return issues
+
+
+def detect_patterned_responses(chunks: list[dict], min_count: int = 5) -> list[ContentQualityIssue]:
+    """
+    检测模式化回应问题
+    如果某个短语出现次数超过阈值，标记为问题
+    """
+    issues = []
+    
+    for category, phrases in PATTERNED_RESPONSES.items():
+        for phrase in phrases:
+            # 统计该短语出现的次数和位置
+            occurrences = []
+            for i, c in enumerate(chunks):
+                if phrase in c.get("text", ""):
+                    occurrences.append(i)
+            
+            if len(occurrences) >= min_count:
+                issues.append(ContentQualityIssue(
+                    issue_type="patterned_response",
+                    severity="critical" if len(occurrences) >= 10 else "warning",
+                    description=f"模式化回应：'{phrase}'出现{len(occurrences)}次",
+                    details={
+                        "phrase": phrase,
+                        "category": category,
+                        "count": len(occurrences),
+                    },
+                    affected_chunks=occurrences,
+                ))
+    
+    return issues
+
+
+def detect_character_inactivation(chunks: list[dict], 
+                                   character_types: dict[str, str] = None,
+                                   min_story_ratio: float = 0.2) -> list[ContentQualityIssue]:
+    """
+    检测人设激活度问题
+    如果某个角色的故事/经历占比过低，标记为问题
+    
+    character_types: {speaker_name: character_type}
+        character_type: "startup_founder", "big_company", "academic"
+    """
+    issues = []
+    
+    if not character_types:
+        # 默认角色类型映射
+        character_types = {
+            "Alex": "startup_founder",
+            "阿钉": "big_company", 
+            "老刘": "startup_founder",
+            "老陈": "startup_founder",
+            "小林": "startup_founder",
+        }
+    
+    # 按角色分组
+    speaker_chunks = {}
+    for i, c in enumerate(chunks):
+        speaker = c.get("speaker", "unknown")
+        if speaker not in speaker_chunks:
+            speaker_chunks[speaker] = []
+        speaker_chunks[speaker].append((i, c.get("text", "")))
+    
+    # 分析每个角色
+    for speaker, speaker_data in speaker_chunks.items():
+        if speaker not in character_types:
+            continue
+        
+        char_type = character_types[speaker]
+        story_indicators = CHARACTER_STORY_INDICATORS.get(char_type, [])
+        
+        # 统计包含故事/经历的chunks
+        story_count = 0
+        story_indices = []
+        
+        for i, text in speaker_data:
+            has_story = any(indicator in text for indicator in story_indicators)
+            if has_story and len(text) > 50:  # 故事通常较长
+                story_count += 1
+                story_indices.append(i)
+        
+        total = len(speaker_data)
+        story_ratio = story_count / total if total > 0 else 0
+        
+        if story_ratio < min_story_ratio and total >= 5:  # 至少5段对话才检测
+            issues.append(ContentQualityIssue(
+                issue_type="character_inactivation",
+                severity="critical" if story_ratio < 0.1 else "warning",
+                description=f"人设未激活：'{speaker}'的故事/经历占比仅{story_ratio:.0%}({story_count}/{total})",
+                details={
+                    "speaker": speaker,
+                    "character_type": char_type,
+                    "story_count": story_count,
+                    "total_chunks": total,
+                    "story_ratio": round(story_ratio, 3),
+                },
+                affected_chunks=story_indices,
+            ))
+    
+    return issues
+
+
+class ContentQualityPipeline:
+    """内容质量检测流水线"""
+    
+    def __init__(self, chunks: list[dict], 
+                 example_threshold: float = 0.3,
+                 pattern_min_count: int = 5,
+                 story_min_ratio: float = 0.2,
+                 character_types: dict[str, str] = None):
+        self.chunks = chunks
+        self.example_threshold = example_threshold
+        self.pattern_min_count = pattern_min_count
+        self.story_min_ratio = story_min_ratio
+        self.character_types = character_types
+        self.report = ContentQualityReport(total_chunks=len(chunks))
+    
+    def run(self) -> list[ContentQualityIssue]:
+        """运行所有内容质量检测"""
+        print(f"[ContentQuality] 总语段: {len(self.chunks)}", file=sys.stderr)
+        
+        # 1. 例子单一性检测
+        example_issues = detect_example_monotony(self.chunks, self.example_threshold)
+        self.report.issues.extend(example_issues)
+        print(f"[ContentQuality] 例子单一性: {len(example_issues)} 个问题", file=sys.stderr)
+        
+        # 2. 模式化回应检测
+        pattern_issues = detect_patterned_responses(self.chunks, self.pattern_min_count)
+        self.report.issues.extend(pattern_issues)
+        print(f"[ContentQuality] 模式化回应: {len(pattern_issues)} 个问题", file=sys.stderr)
+        
+        # 3. 人设激活度检测
+        character_issues = detect_character_inactivation(
+            self.chunks, self.character_types, self.story_min_ratio
+        )
+        self.report.issues.extend(character_issues)
+        print(f"[ContentQuality] 人设激活度: {len(character_issues)} 个问题", file=sys.stderr)
+        
+        # 按严重程度排序
+        self.report.issues.sort(key=lambda x: 0 if x.severity == "critical" else 1)
+        
+        return self.report.issues
+    
+    def get_report_prompt(self) -> str:
+        """生成给Pro模型的质量审核prompt"""
+        issues_text = ""
+        for i, issue in enumerate(self.report.issues):
+            issues_text += f"""
+---
+问题 {i+1} [{issue.severity.upper()}]:
+类型: {issue.issue_type}
+描述: {issue.description}
+详情: {issue.details}
+影响语段: {issue.affected_chunks[:5]}...
+---"""
+        
+        return f"""你是播客脚本质量审核专家。以下是自动化检测系统发现的内容质量问题。
+
+请审核以下问题，并给出修复建议：
+1. 对于Critical级别问题，必须修复
+2. 对于Warning级别问题，建议修复
+3. 对于每个问题，给出具体的修复方案
+
+检测报告摘要:
+{self.report.summary()}
+
+发现的问题:
+{issues_text}
+
+请给出：
+1. 整体质量评分 (1-10)
+2. 必须修复的Critical问题清单
+3. 每个问题的具体修复建议
+4. 修复优先级排序"""
 
 
 if __name__ == "__main__":

@@ -49,3 +49,9 @@ book-to-podcast/
 
 # Input text dumps
 input/
+
+# Local agent tooling / transient
+.codex/
+.loopx/
+medical_tts.log
+concat_list.txt

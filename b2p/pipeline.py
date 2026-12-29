@@ -308,7 +308,7 @@ def run_pipeline(
 
     # Check for series-specific character config
     series_config_path = None
-    for series_name in ["naval", "odyssey", "default"]:
+    for series_name in ["greek-tragedy", "achilles", "naval", "odyssey", "default"]:
         candidate = Path(__file__).parent.parent / "characters" / "series" / f"{series_name}.yaml"
         if candidate.exists():
             series_config_path = candidate
@@ -377,20 +377,87 @@ def run_pipeline(
         # Parse and save chunks (with farewell truncation)
         chunks = parse_script(script)
 
-        # Dedup: remove redundant dialogue within the episode
+        # ─── 人设审核阶段 ─────────────────────────────────────
         try:
-            from .dedup import DedupPipeline, l1_detect, l2_detect
+            from .character_review import CharacterReviewer
+            print(f"    🎭 人设审核...", file=sys.stderr)
+            reviewer = CharacterReviewer(chunks, characters)
+            chunks, review_results = reviewer.run()
+            
+            # 保存审核报告
+            review_report_path = scripts_dir / f"ep{ep_num:02d}_character_review.md"
+            review_report_path.write_text(reviewer.summary(), encoding="utf-8")
+            
+            # 统计修改
+            modified_count = sum(1 for c in chunks if c.get("_original_text"))
+            if modified_count > 0:
+                print(f"    ✅ 人设审核: 修改了{modified_count}处", file=sys.stderr)
+            else:
+                print(f"    ✅ 人设审核: 未发现人设问题", file=sys.stderr)
+                
+        except Exception as e:
+            print(f"    ⚠️ 人设审核跳过: {e}", file=sys.stderr)
+
+        # ─── Dedup: remove redundant dialogue within the episode ───
+        # 三层检测：L1(n-gram) + L2(TF-IDF) → 自动去重/L3复审 → 过滤
+        try:
+            from .dedup import DedupPipeline, build_l3_prompt
+
             dedup = DedupPipeline(chunks)
             candidates = dedup.run()
+
             if candidates:
                 print(f"    🔄 {len(candidates)} potential duplicate pairs detected")
+
+                # 分层处理：score>=0.95自动删除，0.65<=score<0.95交L3复审
+                auto_remove = set()    # 高置信度自动删除
+                need_review = []       # 需要L3复审
+
+                for c in candidates:
+                    if c.combined_score >= 0.95:
+                        # 几乎完全相同，保留先出现的，删除后出现的
+                        remove_idx = max(c.idx_a, c.idx_b)
+                        auto_remove.add(remove_idx)
+                    elif c.combined_score >= 0.65:
+                        need_review.append(c)
+
+                # L3: Pro LLM 复审（中等置信度的候选对）
+                if need_review:
+                    print(f"    🔍 {len(need_review)} pairs need L3 review...")
+                    try:
+                        from .llm import llm_chat
+                        l3_prompt = build_l3_prompt(need_review, chunks)
+                        l3_response = llm_chat(
+                            system="你是播客脚本质量审核专家。只输出JSON数组，不要其他内容。",
+                            user=l3_prompt,
+                            temperature=0.1,
+                            max_tokens=2000,
+                        )
+                        # 解析L3结果
+                        import re
+                        json_match = re.search(r'\[.*\]', l3_response, re.DOTALL)
+                        if json_match:
+                            l3_results = json.loads(json_match.group())
+                            for r in l3_results:
+                                if r.get("verdict") == "duplicate" and "remove_idx" in r:
+                                    auto_remove.add(r["remove_idx"])
+                            print(f"    ✅ L3 review: removed {sum(1 for r in l3_results if r.get('verdict') == 'duplicate')} pairs")
+                    except Exception as e:
+                        print(f"    ⚠️ L3 review failed: {e}", file=sys.stderr)
+
+                # 应用过滤：删除重复chunks
+                if auto_remove:
+                    original_count = len(chunks)
+                    chunks = [c for i, c in enumerate(chunks) if i not in auto_remove]
+                    removed = original_count - len(chunks)
+                    print(f"    🗑️  Removed {removed} duplicate chunks ({original_count} → {len(chunks)})")
 
             # Cross-episode dedup: compare against all previous episodes
             if prev_all_chunks and ep_num > 1:
                 # Text-level dedup (L1/L2)
                 cross_candidates = _cross_episode_dedup(chunks, prev_all_chunks, ep_num)
                 if cross_candidates:
-                    print(f"    \u26a0\ufe0f  {len(cross_candidates)} chunks may repeat previous episodes (text-level):")
+                    print(f"    ⚠️  {len(cross_candidates)} chunks may repeat previous episodes (text-level):")
                     for cand in cross_candidates[:5]:
                         src_ep = cand.get("source_episode", "?")
                         score = cand.get("score", 0)
@@ -400,7 +467,7 @@ def run_pipeline(
                 # Concept-level regression check
                 concept_flags = _concept_regression_check(chunks, prev_all_chunks, ep_num)
                 if concept_flags:
-                    print(f"    \U0001f52c {len(concept_flags)} chunks re-explain concepts from previous episodes:")
+                    print(f"    🔬 {len(concept_flags)} chunks re-explain concepts from previous episodes:")
                     seen_concepts = set()
                     for flag in concept_flags[:8]:
                         concept = flag["concept"]
@@ -451,6 +518,50 @@ def run_pipeline(
                 print(f"    ❌ TTS failed: {e}", file=sys.stderr)
     else:
         print("\n  ⏭️ TTS skipped (--skip-tts)")
+
+    # ─── Step 5: 发布准备（转码+发送） ──────────────────────
+    print("\n" + "=" * 50)
+    print("📤 Step 5: 发布准备...")
+    print("=" * 50)
+
+    audio_dir = output_dir / "audio"
+    for mp3_file in audio_dir.glob("*.mp3"):
+        file_size_mb = mp3_file.stat().st_size / 1024 / 1024
+        print(f"  📁 {mp3_file.name}: {file_size_mb:.1f} MB")
+
+        # 如果超过30MB（飞书限制），自动压缩到64k
+        if file_size_mb > 30:
+            compressed_path = mp3_file.with_name(f"{mp3_file.stem}_64k.mp3")
+            print(f"    ⚠️ 超过30MB限制，压缩到64k码率...")
+            import subprocess
+            subprocess.run([
+                "ffmpeg", "-i", str(mp3_file),
+                "-codec:a", "libmp3lame", "-b:a", "64k",
+                str(compressed_path), "-y"
+            ], capture_output=True)
+            compressed_size = compressed_path.stat().st_size / 1024 / 1024
+            print(f"    ✅ 压缩完成: {compressed_size:.1f} MB")
+
+    # 生成发布模板
+    publish_template = """# 播客发布模板
+
+## 标题选项
+A. [待填写]
+B. [待填写]
+C. [待填写]
+
+## Shownote
+[待填写]
+
+## 时间线
+00:00 开场
+[待填写]
+
+## 标签
+#播客 #书籍
+"""
+    (output_dir / "publish_template.md").write_text(publish_template, encoding="utf-8")
+    print(f"  📝 发布模板已生成: publish_template.md")
 
     # ─── Done ─────────────────────────────────────────────
     print("\n" + "=" * 50)
